@@ -9,6 +9,10 @@ Lets Vortex detect the game and install its mods.
 - Detects the GOG or Steam release (only a GOG install has been seen so far).
 - Strips whatever folder wraps `gamedata` or `bin` in a mod archive.
 - Places a bare `configs`, `scripts`, `textures`, etc. inside `gamedata`.
+- Installs packed `.db`/`.xdb` mods into `patches` (not yet confirmed in-game).
+- Skips a mod's `fsgame_cs.ltx` when it only repeats the game's own.
+- Warns after deployment when mods edit the same `.ltx` or `.script` file. It
+  does not merge them; no dedicated merge tool was found for this game.
 - Leaves FOMOD, multi-variant and unrecognised archives to Vortex's own installers.
 
 ## Installation

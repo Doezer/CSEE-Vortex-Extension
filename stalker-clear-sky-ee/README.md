@@ -1,14 +1,31 @@
-# Extension Vortex pour S.T.A.L.K.E.R Clear Sky Enhanced Edition
+# S.T.A.L.K.E.R.: Clear Sky Enhanced Edition support for Vortex
 
-Cette extension permet à Vortex de gérer les mods pour S.T.A.L.K.E.R Clear Sky Enhanced Edition (GOG ou Steam).
+Lets Vortex detect the game and install its mods.
 
-- Détection automatique du jeu via GOG Galaxy ou Steam
-- Installation des mods, quel que soit le dossier qui enveloppe `gamedata` ou `bin`
-- Support des archives `.zip` et `.7z`
+**Preview: the installer is tested offline but not yet confirmed in Vortex or in-game.**
+
+## Features
+
+- Detects the GOG or Steam release (only a GOG install has been seen so far).
+- Strips whatever folder wraps `gamedata` or `bin` in a mod archive.
+- Places a bare `configs`, `scripts`, `textures`, etc. inside `gamedata`.
+- Leaves FOMOD, multi-variant and unrecognised archives to Vortex's own installers.
 
 ## Installation
-Copiez ce dossier dans le répertoire des extensions Vortex (`AppData/Roaming/Vortex/plugins`).
 
-## Remarques
-- Les archives de structure inconnue sont laissées à l'installateur par défaut de Vortex.
-- Les conflits entre mods sont gérés par Vortex.
+In Vortex, open **Extensions**, drop `StalkerClearSkyEE-Vortex-<version>.zip`
+on the drop area, then restart Vortex.
+
+Manually: extract the ZIP to `%APPDATA%\Vortex\plugins\stalker-clear-sky-ee`.
+
+Mods installed with an earlier version must be reinstalled and redeployed.
+
+## Uninstall
+
+Remove the extension from Vortex's **Extensions** page and restart.
+
+## Troubleshooting
+
+Report the store, the mod's name and its archive layout.
+
+[MIT licensed](LICENSE). Game imagery belongs to its respective owners.

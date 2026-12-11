@@ -1,14 +1,16 @@
-# Déploie l'extension Vortex S.T.A.L.K.E.R Clear Sky Enhanced Edition
+# Copies the S.T.A.L.K.E.R. Clear Sky EE extension into Vortex
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot 'stalker-clear-sky-ee'
 $destination = Join-Path $env:APPDATA 'Vortex\plugins\stalker-clear-sky-ee'
+$files = 'info.json', 'index.js', 'gameart.jpg' | ForEach-Object { Join-Path $source $_ }
 
-# Ne rien supprimer si la source est incomplète
-foreach ($file in 'info.json', 'index.js') {
-    if (-not (Test-Path (Join-Path $source $file))) { throw "Fichier manquant : $source\$file" }
+# Remove nothing if the source is incomplete
+foreach ($file in $files) {
+    if (-not (Test-Path $file)) { throw "Missing file: $file" }
 }
 
 if (Test-Path $destination) { Remove-Item -Path $destination -Recurse -Force }
-Copy-Item -Path $source -Destination $destination -Recurse
+New-Item -ItemType Directory -Path $destination | Out-Null
+Copy-Item -Path $files -Destination $destination
 
-Write-Host "Extension déployée dans $destination. Redémarrez Vortex."
+Write-Host "Deployed to $destination. Restart Vortex."

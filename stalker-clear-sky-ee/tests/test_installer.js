@@ -1,4 +1,4 @@
-// Run with: node test.js
+// Run with: node tests/test_installer.js
 const assert = require('assert')
 const Module = require('module')
 const path = require('path')
@@ -7,7 +7,7 @@ const load = Module._load
 Module._load = (name, ...rest) => name === 'vortex-api' ? { fs: {}, util: {} } : load(name, ...rest)
 
 let test, install
-require('./stalker-clear-sky-ee').default({
+require('..').default({
   registerGame () {},
   registerInstaller (id, priority, t, i) { test = t; install = i }
 })

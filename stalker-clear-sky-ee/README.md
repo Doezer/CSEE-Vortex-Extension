@@ -1,15 +1,14 @@
 # Extension Vortex pour S.T.A.L.K.E.R Clear Sky Enhanced Edition
 
-Cette extension permet à Vortex de gérer les mods pour S.T.A.L.K.E.R Clear Sky Enhanced Edition (édition GOG).
+Cette extension permet à Vortex de gérer les mods pour S.T.A.L.K.E.R Clear Sky Enhanced Edition (GOG ou Steam).
 
-- Détection automatique du jeu via le chemin typique GOG Galaxy
-- Installation des mods dans le dossier `gamedata`
+- Détection automatique du jeu via GOG Galaxy ou Steam
+- Installation des mods, quel que soit le dossier qui enveloppe `gamedata` ou `bin`
 - Support des archives `.zip` et `.7z`
-- Gestion des conflits lors de l'installation
 
 ## Installation
-Copiez ce dossier dans le répertoire des extensions Vortex (`AppData/Roaming/Vortex/extensions`).
+Copiez ce dossier dans le répertoire des extensions Vortex (`AppData/Roaming/Vortex/plugins`).
 
 ## Remarques
-- Les mods doivent contenir un dossier `gamedata` ou des fichiers à placer dedans.
-- Les conflits sont détectés si plusieurs mods écrivent sur les mêmes fichiers.
+- Les archives de structure inconnue sont laissées à l'installateur par défaut de Vortex.
+- Les conflits entre mods sont gérés par Vortex.
